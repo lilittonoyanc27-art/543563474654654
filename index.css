@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.wheel-stage-3d {
+  perspective: 1100px;
+}
+
+.wheel-tilt {
+  transform: rotateX(16deg);
+  transform-style: preserve-3d;
+}
+
+@keyframes tileFlip {
+  0% {
+    transform: rotateY(90deg) scale(0.92);
+    opacity: 0.4;
+  }
+  65% {
+    transform: rotateY(-8deg) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-tile-flip {
+  animation: tileFlip 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px rgba(249, 115, 22, 0.45);
+  }
+}
+
+.gold-glow-active {
+  animation: goldPulse 2s ease-in-out infinite;
+}
+
+@keyframes ballShoot {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(var(--ball-x), var(--ball-y)) scale(0.55);
+  }
+}
+
+.animate-ball-shoot {
+  animation: ballShoot 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-flip,
+  .gold-glow-active,
+  .animate-ball-shoot {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "RAZ 7 — LA RULETA DE LA FORTUNA",
+  "description": "Juego interactivo de televisión para aprender español: ruleta 3D, 20 categorías, gramática, Copa RAZ 7, penaltis y traducción al armenio oriental.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
